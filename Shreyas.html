@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shreyas Kota Prakash | Aerospace Engineer Portfolio</title>
+<meta name="description" content="Interactive portfolio: cryogenic hydrogen tank test planning (TACOMA), hybrid rocket systems, composites, electrolysis flow diagnostics, VTOL cockpit design.">
+<style>
+:root{--bg:#0a0e14;--panel:#111822;--panel2:#16202c;--line:#243244;--tx:#e8eef5;--mu:#8fa0b3;--a:#4cc9f0;--a2:#ff9f43;--ok:#5eead4;--bad:#ff6b6b;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:20;background:rgba(10,14,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;gap:12px}
+nav b{letter-spacing:.04em}nav .links{display:flex;gap:18px;font-size:14px;flex-wrap:wrap}nav .links a{color:var(--mu)}nav .links a:hover{color:var(--tx);text-decoration:none}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;border:1px solid var(--a);color:var(--a);font-weight:600;font-size:14px;cursor:pointer;background:transparent}
+.btn.fill{background:var(--a);color:#04121a}.btn:hover{text-decoration:none;filter:brightness(1.15)}
+header.hero{position:relative;overflow:hidden;min-height:78vh;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#bg{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0;background:transparent}
+.hero .wrap{position:relative;z-index:2;padding-top:60px;padding-bottom:60px}
+.eyebrow{color:var(--a);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.04;margin:10px 0 14px;letter-spacing:-.02em}
+.role{font-size:clamp(18px,2.6vw,26px);color:var(--mu);min-height:1.6em}.role span{color:var(--tx)}
+.hero p.lead{max-width:640px;color:#b9c6d4;margin:18px 0 26px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stat{background:rgba(17,24,34,.78);border:1px solid var(--line);border-radius:14px;padding:12px 16px;min-width:130px}
+.stat b{display:block;font-size:22px;color:var(--a2)}.stat small{color:var(--mu)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mu);margin:0 0 28px;max-width:720px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.chip{padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--mu);font-size:13px;cursor:pointer}
+.chip.on,.chip:hover{border-color:var(--a);color:var(--tx)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);border-color:var(--a)}
+.card .thumb{height:150px;background:var(--panel2);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.card .thumb svg{width:100%;height:100%}
+.card .body{padding:16px 18px 18px}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0 0 10px;color:var(--mu);font-size:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;padding:2px 9px;border-radius:999px;background:#0e2230;color:var(--a);border:1px solid #17384d}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:22px}
+.tl .it{position:relative;margin-bottom:26px}.tl .it:before{content:"";position:absolute;left:-30px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px var(--bg)}
+.tl h3{margin:0;font-size:18px}.tl .meta{color:var(--mu);font-size:13px;margin-bottom:6px}.tl li{color:#c4d0dc;font-size:14.5px;margin:3px 0}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.sk{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}.sk h4{margin:0 0 10px;color:var(--a2);font-size:14px;letter-spacing:.05em;text-transform:uppercase}
+.sk span{display:inline-block;margin:3px 4px 3px 0;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+.contact{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:30px 0;color:var(--mu);font-size:13px;text-align:center}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(3,6,10,.78);z-index:50;display:none;overflow:auto;padding:30px 14px}
+#modal.on{display:block}
+.sheet{max-width:980px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 26px 30px;position:relative}
+.x{position:absolute;right:16px;top:14px;background:var(--panel2);border:1px solid var(--line);color:var(--tx);border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer}
+.sheet h2{padding-right:44px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}nav .links{display:none}}
+.sheet h4{margin:0 0 8px;color:var(--a2);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sheet li{color:#c9d5e1;font-size:14.5px;margin:4px 0}
+.scope{margin-top:18px;padding:12px 14px;border-left:3px solid var(--a2);background:#1d1a14;color:#e7d6bd;font-size:13.5px;border-radius:0 10px 10px 0}
+.widget{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.widget .cap{color:var(--mu);font-size:12.5px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ctrl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:13.5px;color:var(--mu)}
+.ctrl label{display:flex;align-items:center;gap:8px}
+input[type=range]{accent-color:var(--a)}
+.hs-wrap{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}@media(max-width:760px){.hs-wrap{grid-template-columns:1fr}}
+.hsvg{width:100%;height:auto;background:#0c121a;border-radius:12px;border:1px solid var(--line)}
+.hs-info{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;align-self:start}
+.hs-info h4{margin:0 0 6px;color:var(--a)}.hs-info p{margin:0;color:#c4d0dc}
+.part{fill:#17222f;stroke:#3a4e65;stroke-width:1.6;transition:.15s}.hs{cursor:pointer;outline:none}
+.hs:hover .part,.hs.on .part,.hs:focus .part{stroke:var(--a);fill:#193244}
+.lbl{fill:#9fb2c6;font-size:11px;font-family:inherit;pointer-events:none}.lbl.b{fill:#e8eef5;font-weight:600}
+.pipe{fill:none;stroke:#3a4e65;stroke-width:3}.pipe.flow{stroke:var(--a);stroke-dasharray:8 8;animation:dash .7s linear infinite}
+.pipe.vent.flow{stroke:var(--a2)}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.readout{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.readout div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mu)}.readout b{color:var(--ok);font-size:16px;display:block}
+canvas{max-width:100%;border-radius:12px;background:#080c12;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px}table.t th,table.t td{border:1px solid var(--line);padding:7px 10px;text-align:left}table.t th{background:var(--panel2);color:var(--a2)}
+.yes{color:var(--ok)}.no{color:var(--bad)}.mid{color:var(--a2)}
+.gallery{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.gallery img{max-height:170px;border-radius:10px;border:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>SHREYAS K. PRAKASH</b>
+<div class="links"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<a class="btn fill" id="cvbtn" href="CV_Shreyas_Apollyon.pdf" target="_blank" rel="noopener">Download CV</a></div></nav>
+
+<header class="hero"><canvas id="bg"></canvas>
+<div class="wrap">
+<div class="eyebrow">Aerospace Engineer &middot; M.Sc. TU Darmstadt</div>
+<h1>Shreyas<br>Kota Prakash</h1>
+<div class="role">I work on <span id="typed"></span></div>
+<p class="lead">Test planning and pressure/cryogenic systems, rocket structures and integration, composites, and experimental flow diagnostics. This portfolio is interactive: open a project and play with the schematics, models and simulations.</p>
+<a class="btn fill" href="#projects">Explore projects</a> &nbsp; <a class="btn" href="#contact">Get in touch</a>
+<div class="stats">
+<div class="stat"><b>3rd</b><small>European Rocketry Challenge 2024</small></div>
+<div class="stat"><b>19&ndash;20 K</b><small>LH2 tank test planning (TACOMA)</small></div>
+<div class="stat"><b>100&ndash;150</b><small>PTV test runs, M.Sc. thesis</small></div>
+<div class="stat"><b>Jan 2027</b><small>Available</small></div>
+</div></div></header>
+
+<section id="projects"><div class="wrap">
+<h2>Projects</h2>
+<p class="sub">Click a card. Schematics and simulations on these pages are generated for this portfolio to explain the work; they are <b>not</b> company drawings, measured data or my original CAD files unless stated. Real photos/CAD screenshots can be dropped into <code>assets/</code> and appear automatically.</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2><p class="sub">Hands-on test, structures and integration work, from student rockets to a hydrogen research programme.</p>
+<div class="tl">
+<div class="it"><h3>Engineering Intern, Research &amp; Innovation (Cryogenic H2 Tank Test Planning)</h3><div class="meta">Lufthansa Technik AG, Hamburg &middot; Jul 2026 &ndash; Dec 2026 (voluntary internship)</div><ul>
+<li>TACOMA: P&amp;IDs, instrumentation and tank&ndash;manufacturer&ndash;test interface for a cryogenic tank test programme; I plan and specify, the test team runs.</li>
+<li>Python DAQ for temperature and pressure sensors with a common timestamp; camera-based dial-gauge reading prototype.</li>
+<li>Hydrogen Aviation Lab: read LH2 test-stand P&amp;IDs, traced ice formation to heat leaks and passed locations on for added insulation.</li></ul></div>
+<div class="it"><h3>Structures &amp; Integration Engineer</h3><div class="meta">TUDSaT e.V. &middot; Mar 2024 &ndash; Mar 2026</div><ul>
+<li>Hyacinth hybrid rocket structures, pressure-system integration, V&amp;V; FRoDO-M solid rocket, 3rd place EuRoC 2024.</li>
+<li>FEA in Ansys, margins of safety, filament-wound CFRP tube, AlSi10Mg printed coupler, report sections for the evaluation board.</li></ul></div>
+<div class="it"><h3>Market Research Analyst (Working Student)</h3><div class="meta">Martec Group &middot; Feb 2025 &ndash; Feb 2026</div><ul><li>Expert interviews and market-intelligence reports for the energy industry, specifically gas turbines.</li></ul></div>
+<div class="it"><h3>CFD Engineer</h3><div class="meta">S &amp; I Engineering Solutions, Bangalore &middot; Mar 2021 &ndash; Mar 2022</div><ul><li>Tested the in-development HiFUN solver on 2D/3D cases; ICEM CFD meshing, ParaView post-processing.</li></ul></div>
+<div class="it"><h3>Education</h3><div class="meta">M.Sc. Aerospace Engineering, TU Darmstadt (2022&ndash;2026) &middot; B.E. Aeronautical Engineering, SJCIT / VTU Bangalore (2017&ndash;2021)</div></div>
+</div></div></section>
+
+<section id="skills"><div class="wrap"><h2>Skills &amp; tools</h2><p class="sub">What I have actually used, grouped by use.</p><div class="skills" id="skillgrid"></div>
+<p class="sub" style="margin-top:22px">Certifications: Systems Engineering with SysML (Dec 2025) &middot; Machine Learning (Coursera, 2023) &middot; PTC Creo (2021) &middot; CATIA V5 (2021) &middot; MATLAB &amp; Simulink Fundamentals (2020) &middot; German A2</p></div></section>
+
+<section id="contact"><div class="wrap"><h2>Let's talk</h2><p class="sub">Available from January 2027. Open to relocation.</p>
+<div class="contact"><a class="btn fill" href="mailto:Shreyas.k.prakash@gmail.com">Shreyas.k.prakash@gmail.com</a>
+<a class="btn" href="tel:+491747037100">+49 174 7037100</a>
+<a class="btn" href="https://wa.me/491747037100" target="_blank" rel="noopener">WhatsApp</a>
+<a class="btn" href="https://www.linkedin.com/in/shreyas-prakash-k-98a6b9160/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="CV_Shreyas_Apollyon.pdf" target="_blank" rel="noopener">CV (PDF)</a></div></div></section>
+<footer>&copy; 2026 Shreyas Kota Prakash &middot; Schematics are illustrative. No confidential company data is shown.</footer>
+
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- hero background: rising bubbles + tracer particles ---------- */
+(function(){const c=$('#bg'),x=c.getContext('2d');let W,H,P=[];
+function rs(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=[];for(let i=0;i<90;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*5+1.5,v:Math.random()*.7+.2,b:Math.random()<.35,ph:Math.random()*6})}
+rs();addEventListener('resize',rs);
+function f(t){x.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/900+p.ph)*.25;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+x.beginPath();x.arc(p.x,p.y,p.r,0,7);if(p.b){x.strokeStyle='rgba(76,201,240,.35)';x.lineWidth=1;x.stroke()}else{x.fillStyle='rgba(255,159,67,.45)';x.arc(p.x,p.y,1.4,0,7);x.fill()}}
+if(!RM)requestAnimationFrame(f)}
+requestAnimationFrame(f)})();
+(function(){const w=['cryogenic hydrogen tank tests','rocket structures & pressure systems','composite laminate analysis','two-phase flow diagnostics (PIV/PTV)','data acquisition in Python & LabVIEW'];let i=0,j=0,d=1;const e=$('#typed');
+function t(){const s=w[i];j+=d;e.textContent=s.slice(0,j);if(d>0&&j>=s.length){d=-1;return setTimeout(t,1700)}if(d<0&&j<=0){d=1;i=(i+1)%w.length}setTimeout(t,d>0?55:25)}
+RM?e.textContent=w[0]:t()})();
+
+/* ---------- helpers ---------- */
+function hotspot(root,vb,shapes,o={}){
+ root.innerHTML=`<div class="hs-wrap"><svg viewBox="${vb}" class="hsvg">${o.defs||''}${o.base||''}${shapes.map(s=>`<g class="hs" data-id="${s.id}" tabindex="0">${s.svg}</g>`).join('')}${o.top||''}</svg><div class="hs-info"><h4></h4><p></p></div></div>`;
+ const h=$('h4',root),p=$('p',root),gs=$$('.hs',root);
+ const set=s=>{h.textContent=s.title;p.textContent=s.text;gs.forEach(g=>g.classList.toggle('on',g.dataset.id===s.id))};
+ gs.forEach(g=>{const s=shapes.find(z=>z.id===g.dataset.id);['mouseenter','focus','click'].forEach(ev=>g.addEventListener(ev,()=>set(s)))});
+ set(shapes[0]);return $('svg',root)}
+const T=(x,y,s,c='lbl',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
+const valve=(x,y)=>`<path class="part" d="M${x-12},${y-9}L${x+12},${y+9}V${y-9}L${x-12},${y+9}Z"/>`;
+const wrapTabs=(root,tabs)=>{root.innerHTML=`<div class="tabs">${tabs.map((t,i)=>`<span class="chip${i?'':' on'}" data-i="${i}">${t[0]}</span>`).join('')}</div><div class="tabbody"></div>`;
+ const b=$('.tabbody',root);const go=i=>{$$('.chip',root).forEach(c=>c.classList.toggle('on',+c.dataset.i===i));b.innerHTML='';tabs[i][1](b)};
+ $$('.chip',root).forEach(c=>c.onclick=()=>go(+c.dataset.i));go(0)};
+
+/* ---------- TACOMA-style cryogenic test schematic ---------- */
+function tacoma(root){
+ const sh=[
+ {id:'dewar',title:'Cryogen supply',text:'Source of LN2 (first) and LH2 (later) in a stepped test plan. In a real campaign the supply interface, fill hose and safety zone are defined together with the facility.',svg:`<rect class="part" x="28" y="125" width="84" height="125" rx="18"/>${T(70,182,'LN2 / LH2','lbl b')}${T(70,197,'supply')}`},
+ {id:'fill',title:'Fill valve (cryogenic service)',text:'Isolation valve in the fill line. Specification points: cryogenic-rated body and seat, extended bonnet, fail-safe position, leak class, and a P&ID tag that matches the DAQ channel list.',svg:`${valve(175,188)}${T(175,215,'Fill valve')}`},
+ {id:'tank',title:'Tank with vacuum jacket',text:'Metallic baseline tank first, composite dome later. Insulation and vacuum integrity drive boil-off; the working budget in this project is 0.1 %/h. Metal-to-composite joints see CTE mismatch and thermal residual stress.',svg:`<rect class="part" x="250" y="88" width="230" height="172" rx="22" stroke-dasharray="6 4"/><rect class="part" x="272" y="110" width="186" height="128" rx="42"/>${T(328,170,'Inner tank','lbl b')}${T(328,185,'(vacuum-')}${T(328,198,'jacketed)')}`},
+ {id:'vent',title:'Vent valve',text:'Controlled venting of boil-off gas to a safe location. Vent path sizing and the interaction with the relief device are defined on the P&ID and checked against the test procedure.',svg:`${valve(430,58)}${T(430,84,'Vent valve')}`},
+ {id:'relief',title:'Relief device',text:'Overpressure protection sized for the worst credible case (for example loss of insulation vacuum). Set pressure sits above the maximum operating pressure and below the tank design pressure.',svg:`${valve(540,58)}${T(540,84,'Relief')}`},
+ {id:'pt',title:'Pressure transmitter',text:'Pressure measurement on the ullage/vent side. Signals share a common timestamp with the temperature channels in a Python DAQ so that events can be reconstructed afterwards.',svg:`<circle class="part" cx="345" cy="88" r="13"/>${T(345,92,'PT','lbl b')}`},
+ {id:'tt',title:'Temperature sensors',text:'Several temperature sensors along the tank height show the fill front and stratification. Cryogenic sensor choice, wiring through the jacket and calibration are all part of the test specification.',svg:`${[135,178,221].map((y,i)=>`<circle class="part" cx="395" cy="${y}" r="11"/>${T(395,y+4,'T'+(i+1),'lbl b')}`).join('')}`},
+ {id:'vac',title:'Vacuum port',text:'Insulation vacuum is pumped and monitored. A rising vacuum pressure points to a leak or outgassing and shows up as higher boil-off.',svg:`<rect class="part" x="335" y="268" width="60" height="26" rx="6"/>${T(365,285,'Vacuum port')}<circle class="part" cx="365" cy="316" r="16"/>${T(365,320,'P','lbl b')}`},
+ {id:'daq',title:'DAQ (Python)',text:'Reads temperature and pressure channels with a common timestamp and logs them. Next steps in the project: DAQ for DLR-built piezoelectric sensors and a proposal for Fibre Bragg Grating sensing.',svg:`<rect class="part" x="560" y="150" width="96" height="70" rx="10"/>${T(608,182,'DAQ','lbl b')}${T(608,198,'Python')}`}];
+ root.innerHTML=`<div class="ctrl"><b>Mode:</b><span class="chip on" data-m="fill">Fill</span><span class="chip" data-m="hold">Hold</span><span class="chip" data-m="vent">Vent</span><span id="tmsg"></span></div><div id="tsv"></div><div class="cap">Illustrative P&amp;ID-style schematic generated for this portfolio. It is not a project drawing and contains no company data.</div>`;
+ const svg=hotspot($('#tsv',root),'0 0 680 340',sh,{base:`<path id="p1" class="pipe" d="M112,188H163M187,188H272"/><path id="p2" class="pipe vent" d="M345,101V58H418M442,58H528M552,58H620"/><path class="pipe" d="M365,260V268M365,294V300" /><path class="pipe" d="M458,178H560" stroke-dasharray="3 4" stroke-width="1.5"/>`});
+ const msg={fill:'Cryogen flows in through the fill line.',hold:'Fill closed. Boil-off is watched against the 0.1 %/h budget.',vent:'Boil-off gas leaves through the vent line.'};
+ const m=k=>{$$('[data-m]',root).forEach(c=>c.classList.toggle('on',c.dataset.m===k));$('#p1',svg).classList.toggle('flow',k==='fill');$('#p2',svg).classList.toggle('flow',k==='vent');$('#tmsg',root).textContent=msg[k]};
+ $$('[data-m]',root).forEach(c=>c.onclick=()=>m(c.dataset.m));m('fill')}
+
+/* ---------- rocket airframe + feed system ---------- */
+function rocketMap(root){
+ const sec=(id,x,w,title,text,lab)=>({id,title,text,svg:`<rect class="part" x="${x}" y="70" width="${w}" height="80" rx="4"/>${T(x+w/2,114,lab,'lbl b')}`});
+ const sh=[
+ {id:'nose',title:'Nosecone',text:'Aerodynamic shell with a shear-screw retention interface. A lesson from EuRoC 2024: the retention interface must fail where intended, so the load path needs checking element by element.',svg:`<path class="part" d="M24,110Q70,60 150,70V150Q70,160 24,110Z"/>${T(90,114,'Nose','lbl b')}`},
+ sec('rec',150,90,'Recovery section','Recovery hardware and attachment points. Bulkheads and couplings carry the shock loads at deployment, so margins of safety are documented for them.','Recovery'),
+ sec('avi',240,70,'Avionics section (GFRP)','GFRP is used where radio transparency is needed, so antennas can work inside the airframe.','Avionics'),
+ sec('pres',310,90,'Pressure-system bay','Nitrogen COPV, servo ball valve regulator and the pressurised lines are mounted and routed here as part of integration. The propulsion team ran the COPV pressure tests.','N2 bay'),
+ sec('tank',400,130,'N2O tank section','Oxidiser tank, MEOP 60 bar with two burst discs at 72 bar (1.2 x MEOP). Structure around it sees pressure and flight loads.','N2O tank'),
+ sec('cc',530,80,'Combustion chamber section','Paraffin hybrid chamber (design 25 bar). Leak and proof check planned at 37.5 bar (1.5 x), one minute hold.','Chamber'),
+ {id:'fin',title:'Fin can',text:'Fin can with fins, designed and analysed in Ansys (static, transient, modal, buckling, thermal). The AlSi10Mg powder-bed-fusion coupler is a flight-critical part I designed alone: checked dimensionally, tested mechanically and flown.',svg:`<rect class="part" x="610" y="70" width="70" height="80" rx="4"/><polygon class="part" points="618,70 650,22 676,70"/><polygon class="part" points="618,150 650,198 676,150"/>${T(645,114,'Fin can','lbl b')}`}];
+ root.innerHTML=`<div id="rm"></div><div class="cap">Section map for explanation only: the order and sizes of sections are schematic and not the real stack-up of the vehicle.</div>`;
+ hotspot($('#rm',root),'0 0 700 220',sh)}
+function feed(root){
+ const S=[
+ ['Ground proof and leak check','Chamber leak/proof check at 37.5 bar (1.5 x design), held for one minute. Burst discs and relief are checked before any propellant is loaded.',0,0,0],
+ ['Fill','Nitrogen COPV filled to 280 bar (rating 300 bar). Oxidiser tank filled through the 6 mm fill line with quick disconnects.',280,1,0],
+ ['Pressurise','The servo ball valve regulates COPV gas down to about 55 bar into the oxidiser tank (MEOP 60 bar, burst discs 72 bar).',200,.9,55],
+ ['Ignition','Igniter first: a COTS solid motor fired with an e-match. Only then is the main valve opened.',200,.9,55],
+ ['Burn (design intent)','Main valve opens gradually through the 12 mm main line to the injector (AW7075, six M4 elements, 1.2 mm non-impinging showerhead). Design chamber pressure 25 bar.',150,.55,55]];
+ root.innerHTML=`<div class="ctrl"><label>Sequence step <input id="fs" type="range" min="0" max="4" value="1"></label><b id="ft"></b></div>
+ <svg viewBox="0 0 700 250" class="hsvg">
+ <rect class="part" x="30" y="70" width="110" height="60" rx="30"/>${T(85,64,'N2 COPV')}<rect id="cl" x="38" y="78" width="94" height="44" rx="22" fill="#4cc9f0" opacity=".35"/>
+ <path class="pipe" id="a1" d="M140,100H210M236,100H300"/>${valve(223,100)}${T(223,128,'Servo ball valve')}
+ <rect class="part" x="300" y="40" width="150" height="120" rx="30"/>${T(375,34,'N2O tank (MEOP 60 bar)')}<rect id="tl" x="310" y="50" width="130" height="100" rx="22" fill="#ff9f43" opacity=".35"/>
+ <circle class="part" cx="375" cy="40" r="7"/>${T(375,24,'burst discs 72 bar','lbl')}
+ <path class="pipe" id="a2" d="M450,100H520M546,100H570"/>${valve(533,100)}${T(533,128,'Main valve')}
+ <rect class="part" x="570" y="75" width="26" height="50"/>${T(583,142,'Injector')}
+ <rect class="part" x="596" y="70" width="84" height="60" rx="18"/><rect id="cc" x="600" y="74" width="76" height="52" rx="14" fill="#ff6b6b" opacity="0"/>${T(638,104,'Chamber','lbl b')}
+ <circle class="part" cx="560" cy="190" r="10"/>${T(560,216,'Igniter')}
+ <text id="fp" x="30" y="236" class="lbl b" font-size="13"></text></svg>
+ <div class="hs-info" style="margin-top:10px"><p id="fd"></p></div><div class="cap">Design operating sequence as documented for the student rocket (design values). It is an explanation of the system, not a claim of a hot-fire result.</div>`;
+ const u=()=>{const i=+$('#fs',root).value,s=S[i];$('#ft',root).textContent=(i+1)+'. '+s[0];$('#fd',root).textContent=s[1];$('#cl',root).setAttribute('opacity',i===0?0:.15+.3*(s[2]/280));$('#tl',root).setAttribute('height',Math.max(4,100*s[3]));$('#tl',root).setAttribute('y',50+100*(1-s[3]));
+ $('#a1',root).classList.toggle('flow',i===2);$('#a2',root).classList.toggle('flow',i===4);$('#cc',root).setAttribute('opacity',i===4?.6:0);
+ $('#fp',root).textContent=i===0?'Chamber test 37.5 bar':i===1?'COPV 280 bar':i===2?'Regulated to ~55 bar':i===3?'Igniter firing':'Chamber 25 bar (design)'};
+ $('#fs',root).oninput=u;u()}
+function hyacinth(root){wrapTabs(root,[['Airframe map',rocketMap],['Feed system sequence',feed]])}
+
+/* ---------- thesis: electrolysis flow ---------- */
+function thesis(root){
+ root.innerHTML=`<div class="ctrl"><b>Cell voltage</b><span class="chip on" data-v="2">2 V</span><span class="chip" data-v="4">4 V</span> <b style="margin-left:10px">Electrode</b><span class="chip on" data-g="base">Baseline</span><span class="chip" data-g="alt">Dented / rough</span> <b style="margin-left:10px">View</b><span class="chip on" data-w="s">Shadowgraphy</span><span class="chip" data-w="p">PTV tracks</span></div>
+ <canvas id="cv" width="760" height="340"></canvas>
+ <div class="readout"><div>Thesis baseline mean jet<b>~2.1 mm/s</b></div><div>Alternate electrode<b>~0.5 mm/s</b></div><div>Frame rate<b>300 fps</b></div><div>Laser sheet<b>473 nm, 100&ndash;150 &micro;m</b></div></div>
+ <div class="cap">The animation is qualitative (bubbles rise at the electrode on the left and entrain tracer particles). The numbers above are from the thesis; the animation itself is not measured data.</div>
+ <h4 style="margin:18px 0 6px;color:var(--a2)">Particle count per x-bin (baseline run, from the thesis)</h4><div id="bins"></div>`;
+ let v=2,g='base',w='s';
+ const sel=(a,k,fn)=>$$('['+a+']',root).forEach(c=>c.onclick=()=>{$$('['+a+']',root).forEach(z=>z.classList.remove('on'));c.classList.add('on');fn(c.getAttribute(a))});
+ sel('data-v',0,x=>v=+x);sel('data-g',0,x=>g=x);sel('data-w',0,x=>w=x);
+ const cv=$('#cv',root),x=cv.getContext('2d');const EX=70;
+ const tr=Array.from({length:140},()=>({x:EX+10+Math.random()*620,y:Math.random()*340,h:[]}));let bb=[];
+ function step(){x.fillStyle='#080c12';x.fillRect(0,0,760,340);
+  const rate=(g==='base'?1:.4)*(v===4?2.2:1),jet=(g==='base'?1.3:.35)*(v===4?1.6:1);
+  if(Math.random()<.18*rate)bb.push({x:EX+6,y:20+Math.random()*300,r:2+Math.random()*4*(g==='base'?1:.7),ph:Math.random()*6});
+  x.fillStyle='#2a2f3a';x.fillRect(EX-6,12,10,316);x.fillStyle='#8b98a5';x.fillRect(EX-6,12,3,316);
+  for(const p of tr){const dx=Math.max(0,p.x-EX);let u=jet*Math.exp(-dx/120);if(dx>470)u-=.25*jet;p.y-=u;p.x+=(Math.random()-.5)*.5+(u>.2?.12:0);if(w==='p'){p.h.push([p.x,p.y]);if(p.h.length>10)p.h.shift()}
+   if(p.y<-5||p.y>345||p.x>740||p.x<EX+5){p.y=340;p.x=EX+10+Math.random()*620;p.h=[]}
+   if(w==='p'&&p.h.length>1){x.strokeStyle='rgba(94,234,212,.5)';x.beginPath();x.moveTo(...p.h[0]);p.h.forEach(q=>x.lineTo(...q));x.stroke()}
+   x.fillStyle=w==='p'?'#5eead4':'rgba(255,200,120,.9)';x.fillRect(p.x,p.y,2,2)}
+  bb=bb.filter(b=>b.y>-10);for(const b of bb){b.y-=.9+b.r*.25;b.x+=Math.sin(b.y/18+b.ph)*.5+.12;x.beginPath();x.arc(b.x,b.y,b.r,0,7);x.strokeStyle=w==='s'?'rgba(230,240,255,.8)':'rgba(76,201,240,.5)';x.stroke();if(w==='s'){x.fillStyle='rgba(120,160,200,.12)';x.fill()}}
+  x.fillStyle='#8fa0b3';x.font='12px system-ui';x.fillText('electrode',EX-30,334);x.fillText('laser sheet plane, camera normal to the sheet',420,334);
+  if(!RM&&root.isConnected)requestAnimationFrame(step)}
+ step();
+ const C=[276230,80788,6461,6090,5082,5775,6286,5017],mx=Math.log10(276230);
+ $('#bins',root).innerHTML=`<svg viewBox="0 0 760 190" class="hsvg">${C.map((c,i)=>{const h=Math.max(8,150*Math.log10(c)/mx),X=40+i*88,art=i<3;return `<g><rect x="${X}" y="${165-h}" width="64" height="${h}" rx="4" fill="${art?'#ff9f43':'#5eead4'}" opacity="${art?.8:.75}"/>${T(X+32,160-h,c.toLocaleString('en-US'),'lbl b')}${T(X+32,183,'Bin '+(i+1))}</g>`}).join('')}</svg>
+ <div class="cap">Log scale. Bins 1&ndash;3 (orange) were dominated by electrode reflection and bubble-edge artifacts and were masked; bins 4&ndash;8 gave the reliable flow field. A 3.5 mm/s velocity threshold was the best compromise.</div>`}
+
+/* ---------- CFRP I-beam: live laminate theory ---------- */
+function beam(root){
+ const E1=135000,E2=10000,G=5000,n12=.27,n21=n12*E2/E1,d=1-n12*n21,Q11=E1/d,Q22=E2/d,Q12=n12*E2/d,Q66=G,hk=.125;
+ function lam(th){const lay=[th,-th,0,90,90,0,-th,th],N=8,t=N*hk;let A=[0,0,0,0],D=[0,0,0,0];// 11,12,22,66
+  lay.forEach((a,k)=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),c2=c*c,s2=s*s,c4=c2*c2,s4=s2*s2;
+   const q=[Q11*c4+2*(Q12+2*Q66)*s2*c2+Q22*s4,(Q11+Q22-4*Q66)*s2*c2+Q12*(s4+c4),Q11*s4+2*(Q12+2*Q66)*s2*c2+Q22*c4,(Q11+Q22-2*Q12-2*Q66)*s2*c2+Q66*(s4+c4)];
+   const z0=-t/2+k*hk,z1=z0+hk;for(let i=0;i<4;i++){A[i]+=q[i]*(z1-z0);D[i]+=q[i]*(z1**3-z0**3)/3}});
+  const Ex=(A[0]-A[1]*A[1]/A[2])/t;const b=30,h=80,EI=Ex*(2*b*t*(h/2)**2+t*h**3/12);return{A,D,Ex,EI}}
+ root.innerHTML=`<div class="ctrl"><label>Ply angle &theta; in [&plusmn;&theta;/0/90]<sub>s</sub> <input id="th" type="range" min="0" max="90" step="5" value="0"></label><b id="thv">0&deg;</b></div>
+ <div class="hs-wrap"><svg id="ch" viewBox="0 0 420 240" class="hsvg"></svg><svg id="df" viewBox="0 0 420 240" class="hsvg"></svg></div>
+ <div class="readout" id="ro"></div>
+ <div class="cap">Recomputed live with classical lamination theory (T300/epoxy, E11 135 GPa, E22 10 GPa, G12 5 GPa, v12 0.27, 8 plies of 0.125 mm). Beam: l 1000 mm, h 80 mm, b 30 mm, q 1 N/mm. Effective stiffness here uses the laminate in-plane modulus for web and flanges, so absolute values can differ slightly from the MATLAB values in the report; the trends match.</div>`;
+ const pts=[];for(let a=0;a<=90;a+=5)pts.push([a,lam(a).Ex]);const ex=pts.map(p=>p[1]),lo=Math.min(...ex)*.9,hi=Math.max(...ex)*1.05;
+ function draw(){const th=+$('#th',root).value;$('#thv',root).textContent=th+'°';const r=lam(th);
+  const X=a=>40+a/90*350,Y=e=>200-(e-lo)/(hi-lo)*170;
+  $('#ch',root).innerHTML=`<path d="M${pts.map(p=>X(p[0])+','+Y(p[1])).join('L')}" fill="none" stroke="#4cc9f0" stroke-width="2.5"/><circle cx="${X(th)}" cy="${Y(r.Ex)}" r="6" fill="#ff9f43"/><line x1="40" y1="200" x2="390" y2="200" stroke="#3a4e65"/>${T(215,225,'ply angle θ (deg)')}${T(40,216,'0')}${T(390,216,'90')}${T(215,18,'Effective in-plane modulus Ex (GPa) vs θ','lbl b')}${T(X(th),Y(r.Ex)-12,(r.Ex/1000).toFixed(1),'lbl b')}`;
+  const L=1000,q=1,EI=r.EI,wss=s=>q*L**4/(24*EI)*(s**4-2*s**3+s),wsf=s=>q*L**4/(24*EI)*(s**4-2.5*s**3+1.5*s**2),wff=s=>q*L**4/(24*EI)*(s**4-2*s**3+s**2);
+  const f=[['simply supported',wss,'#4cc9f0'],['fixed / simple',wsf,'#5eead4'],['fixed / fixed',wff,'#ff9f43']];let mx=0;f.forEach(z=>{for(let i=0;i<=50;i++)mx=Math.max(mx,z[1](i/50))});const sc=Math.max(mx,.01)*1.15,ref=lam(0).EI;const sc0=5*L**4/(384*ref)*1.15;
+  const S=Math.max(sc,sc0);
+  $('#df',root).innerHTML=f.map(z=>`<path d="M${Array.from({length:51},(_,i)=>(40+i/50*350)+','+(40+z[1](i/50)/S*160)).join('L')}" fill="none" stroke="${z[2]}" stroke-width="2.2"/>`).join('')+`<line x1="40" y1="40" x2="390" y2="40" stroke="#3a4e65" stroke-dasharray="4 4"/>${T(215,18,'Bending line w(x), same y-scale for all θ','lbl b')}${f.map((z,i)=>T(60+i*125,228,z[0],'lbl')).join('')}`;
+  const m=f.map(z=>Math.max(...Array.from({length:51},(_,i)=>z[1](i/50))));
+  $('#ro',root).innerHTML=`<div>A11<b>${r.A[0].toFixed(0)} N/mm</b></div><div>Ex (in-plane)<b>${(r.Ex/1000).toFixed(1)} GPa</b></div><div>Max deflection, simple<b>${m[0].toFixed(2)} mm</b></div><div>fixed / simple<b>${m[1].toFixed(2)} mm</b></div><div>fixed / fixed<b>${m[2].toFixed(2)} mm</b></div>`}
+ $('#th',root).oninput=draw;draw()}
+
+/* ---------- cockpit ---------- */
+function cockpit(root){
+ const sh=[
+ {id:'can',title:'Transparent cockpit shell',text:'Fully transparent cockpit for direct visibility during vertical take-off and landing in tight urban spaces; reduces the need for synthetic vision. Two pilots side by side, bilaterally symmetric.',svg:`<path class="part" d="M90,340V170Q90,30 340,30Q590,30 590,170V340Z" fill="none" stroke-dasharray="7 5"/>${T(340,20,'transparent cockpit','lbl')}`},
+ {id:'disp',title:'180 degree curved touch display',text:'Instruments, autopilot and system management on a curved touch display, six screens per pilot. Layout inspired by EFB, PFD and ND with slider mode switches (managed/selected). Physical controls remain for the primary levers.',svg:`<path d="M160,150Q340,80 520,150" fill="none" class="part" stroke-width="16" stroke-linecap="round"/>${T(340,100,'180° touch display','lbl b')}`},
+ {id:'hud',title:'Movable HUD with wing status',text:'Touch HUD with three degrees of freedom on a ball-bearing cup: airspeed, altitude, horizon, flight path, plus battery state, proximity sensor status and trans-wing angle at all times.',svg:`<rect class="part" x="190" y="195" width="60" height="12" rx="5"/><rect class="part" x="430" y="195" width="60" height="12" rx="5"/>${T(220,189,'HUD')}${T(460,189,'HUD')}`},
+ {id:'ped',title:'Central pedestal: trans-wing and throttle levers',text:'Two synchronous electronic levers, one per pilot position: a throttle lever and a trans-wing lever. The trans-wing lever replaces the landing-gear lever and locks automatically at the specified altitude and engine speed.',svg:`<rect class="part" x="305" y="190" width="70" height="130" rx="8"/><line id="lev" x1="325" y1="280" x2="325" y2="230" stroke="#ff9f43" stroke-width="6" stroke-linecap="round"/><line x1="355" y1="280" x2="355" y2="235" stroke="#4cc9f0" stroke-width="6" stroke-linecap="round"/>${T(340,308,'levers')}`},
+ {id:'seat',title:'Seats on ramps with holders',text:'Each seat sits on a rotating holder (ball bearing) that slides on a ramp so the pilot can move forward or back, and rotate towards the screen. Designed for German anthropometrics. Use the slider to move the seats.',svg:`<rect class="part" x="185" y="215" width="70" height="105" rx="6" opacity=".6"/><rect class="part" x="425" y="215" width="70" height="105" rx="6" opacity=".6"/><g id="seats"><rect class="part" x="195" y="250" width="50" height="50" rx="14"/><rect class="part" x="435" y="250" width="50" height="50" rx="14"/></g>${T(220,332,'ramp + seat')}${T(460,332,'ramp + seat')}`},
+ {id:'yoke',title:'Yoke and pedals',text:'Yoke with a cursor and button that acts as a pointer on the main screen; push button for the gimbal control. Pedals attached to the ramp, giving yaw control (and cyclic functions in rotor mode) through an electrical linkage.',svg:`<circle class="part" cx="220" cy="236" r="9"/><circle class="part" cx="460" cy="236" r="9"/>${T(220,228,'yoke')}${T(460,228,'yoke')}`},
+ {id:'prox',title:'360 degree proximity sensors',text:'Sensors around the aircraft support landing, take-off and towing in intricate places.',svg:Array.from({length:14},(_,i)=>{const a=Math.PI*(i/13);return `<circle class="part" cx="${340-250*Math.cos(a)}" cy="${170-140*Math.sin(a)}" r="5"/>`}).join('')}];
+ root.innerHTML=`<div id="ck"></div><div class="ctrl" style="margin-top:12px"><label>Seat position <input id="sp" type="range" min="-30" max="25" value="0"></label><label>Trans-wing lever <input id="tw" type="range" min="0" max="100" value="0"></label><b id="twm"></b></div>
+ <svg id="wg" viewBox="0 0 700 200" class="hsvg"></svg>
+ <div class="cap">Team project (SDR to FRR) for the Institute of Flight Systems and Automatic Control: concept and CAD level in Siemens NX, no physical build. These schematics are redrawn for this portfolio from the design description, not exports from the NX model.</div>`;
+ const svg=hotspot($('#ck',root),'0 0 680 345',sh);
+ $('#sp',root).oninput=e=>$('#seats',svg).setAttribute('transform',`translate(0 ${e.target.value})`);
+ const wg=()=>{const p=+$('#tw',root).value/100,a=90*(1-p);$('#twm',root).textContent=p<.05?'Rotor / copter mode':p>.95?'Fixed-wing mode':'Transition';
+  $('#wg',root).innerHTML=`<rect x="320" y="10" width="60" height="150" rx="28" fill="#17222f" stroke="#4cc9f0"/><g transform="rotate(${-a} 320 70)"><rect x="150" y="62" width="170" height="16" rx="4" fill="#193244" stroke="#4cc9f0"/><circle cx="180" cy="70" r="14" fill="none" stroke="#ff9f43"/></g><g transform="rotate(${a} 380 70)"><rect x="380" y="62" width="170" height="16" rx="4" fill="#193244" stroke="#4cc9f0"/><circle cx="520" cy="70" r="14" fill="none" stroke="#ff9f43"/></g>${T(350,190,'trans-wing concept, top view (schematic)')}`};
+ $('#tw',root).oninput=wg;wg()}
+/* ---------- BWB UAV ---------- */
+function bwb(root){
+ const sh=[
+ {id:'body',title:'Blended centre body',text:'The centre body carries payload and generates lift. Geometry was chosen on lift-to-drag ratio and structural feasibility.',svg:`<path class="part" d="M300,40Q330,40 340,90L380,200Q340,230 300,230Q260,230 220,200L260,90Q270,40 300,40Z"/>${T(300,140,'Centre body','lbl b')}`},
+ {id:'wl',title:'Outer wing (left)',text:'Swept outer panel. Angle-of-attack sweeps in HiFUN gave lift, drag and pressure distributions, validated against analytical benchmarks and published BWB data.',svg:`<path class="part" d="M260,90L40,170L50,190L220,200Z"/>${T(140,168,'Outer wing')}`},
+ {id:'wr',title:'Outer wing (right)',text:'Mirror of the left panel. CATIA V5 geometry, unstructured meshes built in ANSYS ICEM CFD, post-processing in ParaView.',svg:`<path class="part" d="M340,90L560,170L550,190L380,200Z"/>${T(460,168,'Outer wing')}`},
+ {id:'wing',title:'Winglets',text:'Small tip surfaces that reduce tip losses and give directional stability on a tailless configuration.',svg:`<rect class="part" x="30" y="150" width="12" height="40" rx="3"/><rect class="part" x="558" y="150" width="12" height="40" rx="3"/>${T(36,142,'winglet')}${T(564,142,'winglet')}`}];
+ root.innerHTML=`<div id="bw"></div><div class="cap">Planform sketch generated for this portfolio (not the project geometry). I was technical lead of a four-person team over 11 months.</div>`;hotspot($('#bw',root),'0 0 600 250',sh)}
+
+/* ---------- ESA CEL ---------- */
+function cel(root){
+ const ph=[['Initialisation','Define scope, goals and constraints; first meetings with the customer; timeline and deliverables.'],['Preparation','Allocate tasks, set up tools, brief the experts, plan the sessions.'],['Study','Iterative sessions 1..n with domain experts; live data model; decisions and changes recorded.'],['Wrap-up','Compile final design, present results, lessons learned, closure meeting.']];
+ root.innerHTML=`<div class="tabs" id="ph">${ph.map((p,i)=>`<span class="chip${i?'':' on'}" data-i="${i}">${i+1}. ${p[0]}</span>`).join('')}</div><div class="hs-info"><h4 id="pt"></h4><p id="pd"></p></div>
+ <h4 style="margin:18px 0 8px;color:var(--a2)">CE tool comparison (from the project report)</h4>
+ <table class="t"><tr><th>Tool</th><th>Intuitive</th><th>Supports all phases</th><th>Free / available</th><th>ECSS compliant</th></tr>
+ <tr><td>COMET</td><td class="no">No</td><td class="no">Study only</td><td class="yes">Free</td><td class="yes">Yes</td></tr>
+ <tr><td>Valispace</td><td class="yes">Yes</td><td class="yes">All phases</td><td class="mid">Licensed (student access)</td><td class="no">No</td></tr>
+ <tr><td>IDM-CIC</td><td class="mid">Moderate</td><td class="no">Study only</td><td class="yes">Free</td><td class="yes">Yes</td></tr>
+ <tr><td>Virtual Satellite</td><td class="no">No</td><td class="no">Study only</td><td class="yes">Free</td><td class="yes">Yes</td></tr></table>
+ <div class="cap">Pre-study collaboration tools were ranked with an Analytic Hierarchy Process (pairwise comparison matrix): <b>Notion</b> came first (score 2.699), ahead of Confluence and Valispace, with Jira last. Pilot case: a de-orbiting satellite mission (200 kg, 800 km, 25-year decay requirement) run through Notion for the pre-study phases and Valispace for the study phase.</div>`;
+ const g=i=>{$$('#ph .chip',root).forEach(c=>c.classList.toggle('on',+c.dataset.i===i));$('#pt',root).textContent=ph[i][0];$('#pd',root).textContent=ph[i][1]};
+ $$('#ph .chip',root).forEach(c=>c.onclick=()=>g(+c.dataset.i));g(0)}
+
+/* ---------- MATLAB-style COPV blowdown (simplified) ---------- */
+function blow(root){
+ root.innerHTML=`<div class="ctrl"><label>Volume <input id="bV" type="range" min="1" max="20" step=".5" value="5"><b id="bVv"></b></label><label>Start pressure <input id="bP" type="range" min="50" max="300" step="10" value="280"><b id="bPv"></b></label><label>Orifice &oslash; <input id="bD" type="range" min="1" max="10" step=".5" value="2"><b id="bDv"></b></label></div>
+ <svg id="bs" viewBox="0 0 700 260" class="hsvg"></svg><div class="readout" id="br"></div>
+ <div class="cap">Simplified ideal-gas, isentropic blowdown of nitrogen through a choked orifice (Cd 0.8, 293 K start). Example inputs, not the Hyacinth vessel; ideal gas overestimates stored mass at 280 bar. Self-initiated learning model, not a validated design tool.</div>`;
+ function run(){const V=+$('#bV',root).value/1e3,p0=+$('#bP',root).value*1e5,d=+$('#bD',root).value/1e3;$('#bVv',root).textContent=$('#bV',root).value+' L';$('#bPv',root).textContent=$('#bP',root).value+' bar';$('#bDv',root).textContent=$('#bD',root).value+' mm';
+  const R=296.8,g=1.4,T0=293,A=Math.PI*d*d/4,Cd=.8,K=Cd*A*Math.sqrt(g/R)*Math.pow(2/(g+1),(g+1)/(2*(g-1)));const m0=p0*V/(R*T0);let m=m0,t=0,dt=.002,pts=[],Tg=T0;
+  while(t<300){const p=p0*Math.pow(m/m0,g);if(p<1.9e5)break;Tg=T0*Math.pow(p/p0,(g-1)/g);const md=K*p/Math.sqrt(Tg);if(Math.round(t/dt)%25===0)pts.push([t,p/1e5]);m-=md*dt;t+=dt;if(t>5)dt=.01}
+  const tm=Math.max(t,.1),X=s=>50+s/tm*620,Y=b=>220-b/(p0/1e5)*190,tt=pts.at(-1)?.[0]||tm;
+  const t10=(()=>{const q=pts.find(z=>z[1]<10);return q?q[0].toFixed(1)+' s':'n/a'})();
+  $('#bs',root).innerHTML=`<path d="M${pts.map(z=>X(z[0])+','+Y(z[1])).join('L')}" fill="none" stroke="#4cc9f0" stroke-width="2.5"/><line x1="50" y1="220" x2="670" y2="220" stroke="#3a4e65"/><line x1="50" y1="30" x2="50" y2="220" stroke="#3a4e65"/>${T(360,245,'time (s)')}${T(50,244,'0')}${T(670,244,tm.toFixed(1))}${T(60,24,(p0/1e5)+' bar','lbl','start')}${T(360,16,'Tank pressure vs time','lbl b')}`;
+  $('#br',root).innerHTML=`<div>Stored N2 (ideal gas)<b>${m0.toFixed(2)} kg</b></div><div>Time to 10 bar<b>${t10}</b></div><div>Choked until<b>~1.9 bar</b></div>`}
+ $$('input',root).forEach(i=>i.oninput=run);run()}
+
+/* ---------- project data ---------- */
+const P=[
+{id:'tacoma',title:'TACOMA: cryogenic hydrogen tank test planning',tags:['Cryogenic & H2','Systems','Test'],blurb:'P&IDs, instrumentation and a Python DAQ for a stepped LN2/LH2 test programme.',w:tacoma,
+ sum:'TACOMA is a LuFo-funded programme led by Airbus Operations with DLR institutes, INVENT and partners, developing a composite pressure vessel for liquid hydrogen (about 19 to 20 K, 1 to 4 bar). As a voluntary R&I intern at Lufthansa Technik I work on the test side: I plan and specify the tests, the test team runs them.',
+ bul:['Base P&IDs for tank and test systems (fill, vent, vacuum) and specification of cryogenic valves, relief devices and pressure transducers.','Working to a boil-off budget of 0.1 %/h with insulation and vacuum-integrity monitoring.','Python DAQ for temperature sensors and pressure transmitters with a common timestamp; camera-based dial-gauge reading prototype (checked against a reference).','Assessment of CTE mismatch and thermal residual stress at the metal-to-composite dome joint and expected failure modes.','After a supplier change: redesign work on metallic tank parts, review of manufacturer drawings, maintaining interface control documents.','Hydrogen Aviation Lab: read LH2 test-stand P&IDs; traced ice formation to heat leaks and passed locations on for more insulation.'],
+ tools:'Python, P&ID/ICD documentation, Excel',scope:'Public-level description only. No internal drawings, data or results are shown; the schematic is a generic illustration.'},
+{id:'thesis',title:'M.Sc. thesis: bubble-driven flow in an alkaline electrolysis cell',tags:['Flow diagnostics','Cryogenic & H2','Test'],blurb:'473 nm laser sheet, 300 fps camera, hardware-triggered LabVIEW, PTV over PIV.',w:thesis,
+ sum:'Investigation of the flow behaviour of a generic alkaline water electrolysis test rig (TU Darmstadt, Reactive Flows and Diagnostics, Prof. Dreizler, submitted June 2025) as a step towards sustainable aviation fuel production. The goal: measure electrolyte flow together with bubbles on an existing rig.',
+ bul:['Rig set-up: fixturing, optical alignment, 473 nm diode laser sheet (100 to 150 µm), Basler camera at 300 fps, 9 to 11 µm hollow glass tracer particles in 1 M KOH.','Hardware-triggered LabVIEW acquisition logging images with voltage/current; seeding optimised in 0.005 g steps (about 0.025 to 0.027 g worked best).','PTV chosen over PIV: PIV loses accuracy above about 10 % bubble coverage, PTV stays reliable to about 38 %.','MATLAB pre-processing (electrode mask, glare removal, bubble candidates), DaVis 10.2 PTV, MATLAB post-processing with spatial bins and velocity thresholds.','Result: bubble-driven upward jet near the electrode that decays with distance; a dented/rough electrode cut the mean jet speed from about 2.1 to 0.5 mm/s.'],
+ tools:'LaVision DaVis, LabVIEW, MATLAB, Python, LaTeX',scope:'The animation is qualitative. Limits found in the thesis: out-of-plane motion through the thin laser sheet and optical artifacts near the electrode.'},
+{id:'hyacinth',title:'Hyacinth hybrid rocket: structures and pressure system',tags:['Rockets','Structures','Systems'],blurb:'Airframe structures, integration, N2 COPV / N2O feed system for a 2.2 kN hybrid engine.',w:hyacinth,
+ sum:'Hyacinth is the TUDSaT student-built 2.2 kN N2O/paraffin hybrid rocket (3,000 m target apogee). I worked on structures and integration: body tube, fin can, bulkheads, couplings, and the integration of the pressure system.',
+ bul:['Integrated the nitrogen COPV (rated 300 bar, filled to 280 bar), servo ball valve regulating to about 55 bar, 60 bar MEOP, two burst discs at 72 bar.','Routed and mounted pressurised lines; supported ground checks of pressurisation and venting. The propulsion team ran the COPV pressure tests.','Load cases and FEA in Ansys (static, transient, modal, buckling, thermal); margins of safety documented.','Filament-wound CFRP body tube and GFRP sections (radio transparent).','Flight-critical AlSi10Mg powder-bed-fusion coupler, designed alone, checked, tested and flown.'],
+ tools:'Siemens NX, Fusion 360, Ansys Workbench, SysML, Git',scope:'I did not run the engine hot-fire tests. Feed-system values are design values.'},
+{id:'frodo',title:'FRoDO-M: solid rocket, 3rd place EuRoC 2024',tags:['Rockets','Structures'],blurb:'Structural design, FEM validation and a cold-gas attitude-control section.',w:null,
+ sum:'FRoDO-M was TUDSaT\'s solid rocket at the European Rocketry Challenge 2024, finishing 3rd in its category.',
+ bul:['Structural design and FEM validation.','Integrated the cold-gas attitude-control system: tank, regulator, solenoid valves, burst disc.','Root-cause analysis after a nosecone-retention failure: the retention screws sat on a weaker element in series with the intended fuse; load path traced, interface redesigned, reported openly.'],tools:'Siemens NX, Ansys, SysML',scope:'Team result; my part was structures and the cold-gas section.'},
+{id:'cockpit',title:'VTOL trans-wing cockpit (SDR, CDR, FRR)',tags:['Aircraft design','Systems'],blurb:'Team cockpit design in Siemens NX: seats on ramps, 180° touch display, HUD, trans-wing lever.',w:cockpit,
+ sum:'A team design of a cockpit for a short-range electric trans-wing VTOL passenger aircraft (18 to 20 passengers) for the Boeing 747 cockpit-design tutorial at the Institute of Flight Systems and Automatic Control, TU Darmstadt, taken through mission, system, critical-design and flight-readiness reviews.',
+ bul:['Requirements split into functional, target and wish items (trans-wing lever, HUD, 360° proximity sensors, curved display, gimballed props).','Ergonomics for two pilots side by side: seats, ramps, yoke, pedals, control panel, HUD.','Touch interface concept: EFB, PFD and ND with managed/selected slider switches.','Operator workflow from inspection to take-off, transition, cruise and landing.'],tools:'Siemens NX',scope:'Conceptual and CAD level, no physical build.'},
+{id:'beam',title:'CFRP I-beam: laminate theory, strength and buckling',tags:['Structures'],blurb:'ABD matrix, Tsai-Wu and Euler/local buckling over ply angle and flange width.',w:beam,
+ sum:'Project work in Composite Structures (Konstruktiver Leichtbau, TU Darmstadt): a T300/epoxy I-beam with layup [±θ/0/90]s analysed for constitutive behaviour, deflection, strength and buckling.',
+ bul:['ABD matrix over θ: no shear or bending-extension coupling, bending-twisting present.','Bending lines for three boundary conditions by fourfold integration of Euler-Bernoulli.','Tsai-Wu first-ply failure for maximum allowable force.','Euler and local buckling of web and flanges for flange widths 10 to 50 mm and lengths to 2000 mm.','Conclusion: 0° plies best for stiffness and strength; 30 to 45° a compromise for buckling; wider flanges help stability.'],tools:'MATLAB, Python',scope:'Analytical study; no physical test.'},
+{id:'am',title:'Additive manufacturing and structural test campaign',tags:['Structures','Test'],blurb:'PBF-LB redesign, lattice specimens, fixtures and a repeatability test campaign.',w:null,
+ sum:'Academic project at TU Darmstadt: redesign of a component for laser powder bed fusion with a test campaign.',
+ bul:['Lattice structures, load-path optimisation and manufacturability limits.','Designed specimens and fixtures; tensile and compression tests as a repeatable campaign.','Compared failures with predictions.'],tools:'PBF-LB, DfAM, Ansys Workbench, MATLAB',scope:'Academic scale.'},
+{id:'bwb',title:'Blended-wing-body UAV CFD (B.E. thesis)',tags:['Aircraft design','Flow diagnostics'],blurb:'Technical lead of a four-person team, CATIA V5, ICEM CFD and HiFUN.',w:bwb,
+ sum:'B.E. team project at SJC Institute of Technology (VTU, India) over 11 months.',
+ bul:['CATIA V5 geometries; unstructured meshes in ICEM CFD; HiFUN runs for angle-of-attack sweeps.','Lift, drag and pressure distributions validated against analytical benchmarks and published BWB data.','Geometry chosen by L/D and structural feasibility.'],tools:'CATIA V5, ANSYS ICEM CFD, HiFUN, ParaView',scope:'Numerical study; no flight or wind-tunnel test.'},
+{id:'cel',title:'ESA Concurrent Engineering Lab: software evaluation (ADP)',tags:['Systems'],blurb:'Four-person Advanced Design Project for the ESA_Lab@TU Darmstadt CE facility.',w:cel,
+ sum:'Research and evaluation of software solutions for the Concurrent Engineering Lab at TU Darmstadt (with ESA ESOC, ground segment and operations focus), submitted August 2024.',
+ bul:['Expert interviews with CE teams at DLR, ESA, NASA JPL, OHB and others; requirements per CE phase.','AHP-based evaluation of collaboration tools; comparison of COMET, Valispace, IDM-CIC and Virtual Satellite.','Pilot validation with a de-orbiting mission and a standard process template.'],tools:'Valispace, COMET, Notion, MBSE, Excel',scope:'Four-person team; my contributions were the research, evaluation and validation work shared across the group.'},
+{id:'matlab',title:'MATLAB model: orifice flow, COPV blowdown, regulated pressurisation',tags:['Cryogenic & H2','Systems'],blurb:'Self-initiated model to understand gas-pressurised systems. Try a simplified live version.',w:blow,
+ sum:'A personal project to size and understand gas-pressurised systems, relevant to the Hyacinth pressure system.',
+ bul:['Orifice flow, COPV blowdown and regulated pressurisation.','Built with assumed inputs and ideal-gas behaviour.'],tools:'MATLAB',scope:'Not a full TACOMA or Hyacinth simulation, and not validated against test data. The live widget is a simplified JavaScript re-creation.'}
+];
+const SK={'Test & measurement':['Test benches & fixtures','Python DAQ','LabVIEW (hardware triggering)','PIV / PTV','Shadowgraphy','Calibration & uncertainty','Pressure transducers','Temperature sensors'],
+'Pressure & cryogenics':['P&IDs','Valves & regulators','Relief devices & burst discs','COPV, MEOP, burst margins','LH2 / LN2','Boil-off','Insulation & vacuum'],
+'Structures & composites':['Ansys Workbench','Classical lamination theory','Tsai-Wu','CFRP / GFRP layup','Filament winding (process)','Margins of safety','V&V'],
+'CAD & CFD':['Siemens NX (advanced)','CATIA V5','SolidWorks','Fusion 360','PTC Creo','HiFUN','OpenFOAM','ICEM CFD','ParaView'],
+'Programming & systems':['MATLAB (advanced)','Python','Jupyter','C/C++ (basic)','Git','SysML','Valispace','COMET','LaTeX / Typst'],
+'Languages':['English C1','German A2','Hindi','Telugu','Kannada']};
+$('#skillgrid').innerHTML=Object.entries(SK).map(([k,v])=>`<div class="sk"><h4>${k}</h4>${v.map(s=>`<span>${s}</span>`).join('')}</div>`).join('');
+
+/* thumbnails: small generated icons */
+const TH={tacoma:'<svg viewBox="0 0 200 100"><rect x="60" y="20" width="80" height="60" rx="16" fill="none" stroke="#4cc9f0" stroke-width="2"/><rect x="70" y="30" width="60" height="40" rx="12" fill="#4cc9f033" stroke="#4cc9f0"/><path d="M10 50H60M140 50H190" stroke="#ff9f43" stroke-width="2" stroke-dasharray="5 4"/></svg>',
+thesis:'<svg viewBox="0 0 200 100"><rect x="20" y="10" width="5" height="80" fill="#8b98a5"/>'+Array.from({length:14},(_,i)=>`<circle cx="${34+(i*37)%150}" cy="${15+(i*53)%75}" r="${2+i%4}" fill="none" stroke="#4cc9f0"/>`).join('')+'</svg>',
+hyacinth:'<svg viewBox="0 0 200 100"><path d="M20 50Q40 38 60 40H160V60H60Q40 62 20 50Z" fill="#16202c" stroke="#4cc9f0" stroke-width="2"/><polygon points="145,40 165,18 170,40" fill="#16202c" stroke="#ff9f43"/><polygon points="145,60 165,82 170,60" fill="#16202c" stroke="#ff9f43"/></svg>',
+frodo:'<svg viewBox="0 0 200 100"><path d="M30 50Q55 35 80 38H150V62H80Q55 65 30 50Z" fill="#16202c" stroke="#5eead4" stroke-width="2"/><text x="100" y="94" fill="#8fa0b3" font-size="11" text-anchor="middle">EuRoC 2024 · 3rd</text></svg>',
+cockpit:'<svg viewBox="0 0 200 100"><path d="M40 95V50Q40 10 100 10Q160 10 160 50V95" fill="none" stroke="#4cc9f0" stroke-width="2"/><path d="M62 42Q100 28 138 42" stroke="#ff9f43" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="62" y="62" width="22" height="22" rx="7" fill="#16202c" stroke="#4cc9f0"/><rect x="116" y="62" width="22" height="22" rx="7" fill="#16202c" stroke="#4cc9f0"/></svg>',
+beam:'<svg viewBox="0 0 200 100"><rect x="50" y="22" width="100" height="10" fill="#16202c" stroke="#4cc9f0"/><rect x="95" y="32" width="10" height="36" fill="#16202c" stroke="#4cc9f0"/><rect x="50" y="68" width="100" height="10" fill="#16202c" stroke="#4cc9f0"/></svg>',
+am:'<svg viewBox="0 0 200 100">'+Array.from({length:30},(_,i)=>`<path d="M${40+(i%6)*24} ${20+Math.floor(i/6)*15}l12 8M${52+(i%6)*24} ${20+Math.floor(i/6)*15}l-12 8" stroke="#5eead4"/>`).join('')+'</svg>',
+bwb:'<svg viewBox="0 0 200 100"><path d="M100 14Q112 14 116 40L170 70L168 78L120 74Q100 90 80 74L32 78L30 70L84 40Q88 14 100 14Z" fill="#16202c" stroke="#4cc9f0" stroke-width="2"/></svg>',
+cel:'<svg viewBox="0 0 200 100">'+[0,1,2,3].map(i=>`<circle cx="${34+i*44}" cy="50" r="14" fill="#16202c" stroke="${i==2?'#ff9f43':'#4cc9f0'}" stroke-width="2"/>`).join('')+'<path d="M48 50H64M92 50H108M136 50H152" stroke="#8b98a5"/></svg>',
+matlab:'<svg viewBox="0 0 200 100"><path d="M20 20C60 22 90 60 180 82" fill="none" stroke="#4cc9f0" stroke-width="2.5"/><path d="M20 82H180M20 20V82" stroke="#3a4e65"/></svg>'};
+
+/* grid + filters */
+const tags=['All',...new Set(P.flatMap(p=>p.tags))];let cur='All';
+function renderGrid(){$('#filters').innerHTML=tags.map(t=>`<span class="chip${t===cur?' on':''}" data-t="${t}">${t}</span>`).join('');
+ $$('#filters .chip').forEach(c=>c.onclick=()=>{cur=c.dataset.t;renderGrid()});
+ $('#grid').innerHTML=P.filter(p=>cur==='All'||p.tags.includes(cur)).map(p=>`<div class="card" tabindex="0" data-id="${p.id}"><div class="thumb">${TH[p.id]||''}</div><div class="body"><h3>${p.title}</h3><p>${p.blurb}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div></div>`).join('');
+ $$('.card').forEach(c=>{c.onclick=()=>open(c.dataset.id);c.onkeydown=e=>{if(e.key==='Enter')open(c.dataset.id)}})}
+renderGrid();
+
+/* modal */
+function open(id){const p=P.find(z=>z.id===id);if(!p)return;try{history.replaceState(null,'','#p='+id)}catch(e){}
+ $('#sheet').innerHTML=`<button class="x" aria-label="Close">×</button><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div><h2>${p.title}</h2><p class="sub">${p.sum}</p>${p.w?'<div class="widget" id="wd"></div>':''}<div class="gallery" id="gal"></div>
+ <div class="cols"><div><h4>What I did</h4><ul>${p.bul.map(b=>`<li>${b}</li>`).join('')}</ul></div><div><h4>Tools</h4><p style="color:#c9d5e1;font-size:14.5px">${p.tools}</p></div></div><div class="scope"><b>Scope:</b> ${p.scope}</div>`;
+ $('#modal').classList.add('on');document.body.style.overflow='hidden';$('#modal').scrollTop=0;
+ if(p.w)p.w($('#wd'));
+ for(let i=1;i<=4;i++){const im=new Image();im.onload=()=>{im.alt=p.title;$('#gal').appendChild(im)};im.src=`assets/${id}-${i}.jpg`}
+ $('.x').onclick=close}
+function close(){$('#modal').classList.remove('on');document.body.style.overflow='';$('#sheet').innerHTML='';try{history.replaceState(null,'',location.pathname)}catch(e){}}
+$('#modal').onclick=e=>{if(e.target.id==='modal')close()};addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+const m=location.hash.match(/p=(\w+)/);if(m)open(m[1]);
+</script>
+</body></html>
